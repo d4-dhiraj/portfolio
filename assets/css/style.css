@@ -1808,6 +1808,24 @@ section {
   top: auto;
 }
 
+.work .box-container .box .desc .article-link {
+  align-self: flex-start;
+  min-height: 4.4rem;
+  margin-top: 0.8rem;
+  padding: 1.2rem 0;
+  color: #183f92;
+  font-size: 1.35rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-transform: none;
+}
+
+.work .box-container .box .desc .article-link:focus-visible {
+  outline: 2px solid #183f92;
+  outline-offset: 3px;
+}
+
 @media (max-width: 600px) {
   .work {
     padding-bottom: 3.5rem;
