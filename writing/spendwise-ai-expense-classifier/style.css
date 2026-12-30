@@ -1,0 +1,17 @@
+@import url("../../resume/style.css");
+
+main{max-width:1080px}
+.article-header{max-width:800px;padding:64px 0 48px}
+.article-header h1{font-size:clamp(36px,5vw,60px);max-width:17ch;text-wrap:balance;margin-bottom:24px}
+.lede{font-size:20px;line-height:1.55;max-width:62ch;color:var(--muted);margin-bottom:28px;text-wrap:pretty}
+.project-image{margin:0 0 64px}
+.project-image img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 28px #18213d14}
+figcaption{font:14px/1.5 Nunito,sans-serif;color:var(--muted);margin-top:10px}
+.article-body{max-width:720px;padding-bottom:72px}
+.article-body section+section{margin-top:64px}
+.article-body h2{font-size:28px;line-height:1.3;margin-bottom:18px;text-wrap:balance}
+.article-body p{max-width:68ch;color:var(--muted);margin-bottom:18px;text-wrap:pretty}
+.article-body code{font-size:.92em;color:var(--ink);background:#edf1fb;border-radius:4px;padding:2px 4px;overflow-wrap:anywhere}
+.source-links{font:14px/1.6 Nunito,sans-serif!important;margin-top:22px}
+.source-links a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:700px){.article-header{padding:40px 0 36px}.lede{font-size:18px}.project-image{margin-bottom:48px}.article-body{padding-bottom:54px}.article-body section+section{margin-top:50px}.article-body h2{font-size:24px}}
