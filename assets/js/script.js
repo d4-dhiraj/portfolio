@@ -39,6 +39,12 @@ $(document).ready(function () {
 
     // <!-- emailjs to mail contact form data -->
     $("#contact-form").submit(function (event) {
+        event.preventDefault();
+        if (!window.emailjs || typeof emailjs.sendForm !== 'function') {
+            alert("The form could not send. Email Dhiraj directly at mauryadheeraj226@gmail.com.");
+            return;
+        }
+
         emailjs.init("wwIrfqWwHTamCiA2I");
 
         emailjs.sendForm('contact_service', 'template_contact', '#contact-form')
@@ -46,12 +52,11 @@ $(document).ready(function () {
                 console.log('SUCCESS!', response.status);
                 if (window.portfolioAnalytics) window.portfolioAnalytics.capture('contact_submission_succeeded');
                 document.getElementById("contact-form").reset();
-                alert("Form Submitted Successfully");
+                alert("The form service accepted your message. Delivery is not confirmed.");
             }, function (error) {
                 console.log('FAILED...', error);
-                alert("Form Submission Failed! Try Again");
+                alert("The form could not send. Email Dhiraj directly at mauryadheeraj226@gmail.com.");
             });
-        event.preventDefault();
     });
     // <!-- emailjs to mail contact form data -->
 
