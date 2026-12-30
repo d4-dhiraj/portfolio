@@ -2164,5 +2164,10 @@ section {
 
 .form-policy-note{clear:both;margin:1.5rem 1rem 0;color:#414a63;font:1.4rem/1.5 Nunito,sans-serif;text-transform:none}
 .form-policy-note a{text-decoration:underline;text-transform:none;color:#2506ad}
+.contact-result{clear:both;margin:1.5rem 1rem 0;padding:1rem 1.2rem;border-radius:5px;font:1.4rem/1.5 Nunito,sans-serif;text-transform:none}
+.contact-result:empty{display:none}
+.contact-result-success{background:#e7f5ec;color:#16582d}
+.contact-result-error{background:#fff0ed;color:#842516}
+.button-area button:disabled{cursor:wait;opacity:.7}
 .footer .credit .footer-policy-links{display:inline-flex;gap:1rem;margin-left:.8em;font:inherit;color:inherit;text-transform:none}
 .footer .credit .footer-policy-links a{font:inherit;color:inherit;text-transform:none}
