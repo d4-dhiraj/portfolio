@@ -63,6 +63,7 @@ function showProjects(projects) {
             <a href="${project.links.view}" class="btn" target="_blank" rel="noopener noreferrer"><i class="fas fa-eye"></i> Live Demo</a>
             <a href="${project.links.code}" class="btn" target="_blank" rel="noopener noreferrer"><i class="fas fa-code"></i> GitHub</a>
           </div>
+          ${project.article ? `<a href="${project.article}" class="article-link" aria-label="Read article about ${project.name}">Read article</a>` : ''}
         </div>
       </div>
     </div>

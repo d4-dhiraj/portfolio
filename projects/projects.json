@@ -1,6 +1,7 @@
 [
   {
     "name": "SpendWise AI",
+    "article": "/writing/spendwise-ai-expense-classifier/",
     "desc": "AI-powered personal finance application designed to help users track, analyze and manage their spending with intelligent insights.",
     "details": {
       "problem": "Turn bank alerts and receipts into useful spending records.",
