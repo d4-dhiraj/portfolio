@@ -2146,3 +2146,18 @@ section {
   .home .content h1, .home .content .hero-subheadline { margin-inline: auto; }
   .home .image img { width: min(64vw, 25rem); }
 }
+.about .web-resume-link {
+  margin-top: 1.4rem;
+  font-size: 1.5rem;
+  font-family: "Nunito", sans-serif;
+  font-weight: 700;
+  text-transform: none;
+}
+.about .web-resume-link a {
+  color: #2b3dda;
+  text-transform: none;
+}
+.about .web-resume-link a:focus-visible {
+  outline: 3px solid #2b3dda;
+  outline-offset: 4px;
+}
