@@ -38,25 +38,36 @@ $(document).ready(function () {
     });
 
     // <!-- emailjs to mail contact form data -->
-    $("#contact-form").submit(function (event) {
+    $("#contact-form").submit(async function (event) {
         event.preventDefault();
-        if (!window.emailjs || typeof emailjs.sendForm !== 'function') {
-            alert("The form could not send. Email Dhiraj directly at mauryadheeraj226@gmail.com.");
-            return;
-        }
+        const form = this;
+        const button = form.querySelector('button[type="submit"]');
+        const result = form.querySelector('#contact-result');
+        if (button.disabled) return;
 
-        emailjs.init("wwIrfqWwHTamCiA2I");
-
-        emailjs.sendForm('contact_service', 'template_contact', '#contact-form')
-            .then(function (response) {
-                console.log('SUCCESS!', response.status);
+        result.textContent = 'Sending...';
+        result.className = 'contact-result';
+        button.disabled = true;
+        try {
+            if (!window.emailjs || typeof emailjs.sendForm !== 'function') throw new Error('EmailJS unavailable');
+            emailjs.init('wwIrfqWwHTamCiA2I');
+            const response = await emailjs.sendForm('contact_service', 'template_contact', form);
+            if (Number(response.status) !== 200) throw new Error('EmailJS did not accept the message');
+            form.reset();
+            result.textContent = 'Service accepted your message. Delivery unconfirmed.';
+            result.classList.add('contact-result-success');
+            try {
                 if (window.portfolioAnalytics) window.portfolioAnalytics.capture('contact_submission_succeeded');
-                document.getElementById("contact-form").reset();
-                alert("The form service accepted your message. Delivery is not confirmed.");
-            }, function (error) {
-                console.log('FAILED...', error);
-                alert("The form could not send. Email Dhiraj directly at mauryadheeraj226@gmail.com.");
-            });
+            } catch (analyticsError) {
+                console.warn('Contact action tracking failed', analyticsError);
+            }
+        } catch (error) {
+            console.error('Contact form send failed', error);
+            result.textContent = "Couldn't send. Retry or email Dhiraj.";
+            result.classList.add('contact-result-error');
+        } finally {
+            button.disabled = false;
+        }
     });
     // <!-- emailjs to mail contact form data -->
 
