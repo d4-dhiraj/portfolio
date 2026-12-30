@@ -43,7 +43,8 @@ $(document).ready(function () {
 
         emailjs.sendForm('contact_service', 'template_contact', '#contact-form')
             .then(function (response) {
-                console.log('SUCCESS!', response.status, response.text);
+                console.log('SUCCESS!', response.status);
+                if (window.portfolioAnalytics) window.portfolioAnalytics.capture('contact_submission_succeeded');
                 document.getElementById("contact-form").reset();
                 alert("Form Submitted Successfully");
             }, function (error) {
