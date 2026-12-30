@@ -621,3 +621,6 @@ body {
     flex-basis: 100%;
   }
 }
+
+.project-footer{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:1.5rem;padding:2rem;background:#090e2b;color:#c7cbe0;font:1.3rem Nunito,sans-serif;text-transform:none}
+.project-footer a{color:inherit;text-transform:none;text-decoration:underline}.project-footer>span:nth-child(2){display:inline-flex;gap:1rem}.project-footer .tin-credit{display:inline-flex;align-items:center;gap:.3em}

@@ -464,3 +464,7 @@ header .navbar ul li a:hover{
   top: calc(100% - 12rem);
 }
 /* scroll top ends */
+.footer .credit .footer-policy-links{display:inline-flex;gap:1rem;margin-left:.8em;font:inherit;color:inherit;text-transform:none}
+.footer .credit .footer-policy-links a{font:inherit;color:inherit;text-transform:none}
+.footer .credit .tin-credit{display:inline-flex;align-items:center;gap:.3em;margin-left:.6em;font:inherit;color:inherit;text-transform:none}
+.footer .credit .tin-credit a{font:inherit;color:inherit;text-transform:none;text-decoration:none}

@@ -2161,3 +2161,8 @@ section {
   outline: 3px solid #2b3dda;
   outline-offset: 4px;
 }
+
+.form-policy-note{clear:both;margin:1.5rem 1rem 0;color:#414a63;font:1.4rem/1.5 Nunito,sans-serif;text-transform:none}
+.form-policy-note a{text-decoration:underline;text-transform:none;color:#2506ad}
+.footer .credit .footer-policy-links{display:inline-flex;gap:1rem;margin-left:.8em;font:inherit;color:inherit;text-transform:none}
+.footer .credit .footer-policy-links a{font:inherit;color:inherit;text-transform:none}
