@@ -2,6 +2,11 @@
   {
     "name": "SpendWise AI",
     "desc": "AI-powered personal finance application designed to help users track, analyze and manage their spending with intelligent insights.",
+    "details": {
+      "problem": "Turn bank alerts and receipts into useful spending records.",
+      "approach": "Classify pasted alerts and receipt images, then show balances and spending charts.",
+      "stack": "React, TypeScript, Gemini API, and Firebase Authentication."
+    },
     "image": "spendwise",
     "category": "mern",
     "links": {
