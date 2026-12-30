@@ -2114,3 +2114,35 @@ section {
     min-height: 7rem;
   }
 }
+/* Clear hero offer, using the existing palette and layout. */
+.home .content .hero-greeting {
+  text-transform: none;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #46566e;
+  padding: 0 0 1.2rem;
+}
+.home .content h1 {
+  text-transform: none;
+  max-width: 18ch;
+  font-size: clamp(3.5rem, 4.2vw, 5rem);
+  line-height: 1.18;
+  font-weight: 800;
+  color: #002057;
+  text-wrap: balance;
+}
+.home .content h1 span { color: #ff7b00; }
+.home .content .hero-subheadline {
+  text-transform: none;
+  max-width: 60ch;
+  font-size: 1.8rem;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #46566e;
+  padding: 1.6rem 0 0;
+  text-wrap: pretty;
+}
+@media (max-width: 768px) {
+  .home .content h1, .home .content .hero-subheadline { margin-inline: auto; }
+  .home .image img { width: min(64vw, 25rem); }
+}
