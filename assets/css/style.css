@@ -130,7 +130,7 @@ header .navbar ul li a:hover {
   color: rgb(24, 2, 63);
   display: none;
 }
-@media (max-width: 768px) {
+@media (max-width: 1250px) {
   #menu {
     display: block;
   }
@@ -138,8 +138,9 @@ header .navbar ul li a:hover {
     position: fixed;
     top: 6.5rem;
     right: -120%;
-    width: 75%;
-    height: 100%;
+    width: min(32rem, 85vw);
+    max-height: calc(100vh - 6.5rem);
+    overflow-y: auto;
     text-align: left;
     align-items: flex-start;
     background-color: #0e0f31;
