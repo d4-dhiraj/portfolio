@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How SpendWise AI uses Gemini to classify pasted bank alerts and receipt images, then stores expense records in the browser.">
+  <title>How SpendWise AI classifies bank alerts and receipts | Dhiraj Maurya</title>
+  <link rel="icon" href="/assets/images/favicon.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">Dhiraj Maurya</a>
+    <nav aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/projects/">Projects</a>
+      <a href="/experience/">Experience</a>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <header class="article-header">
+        <p class="eyebrow">Project notes · SpendWise AI</p>
+        <h1>From bank alerts and receipts to expense records</h1>
+        <p class="lede">SpendWise AI turns a pasted payment alert or a receipt image into a transaction a person can inspect. Here is how the code handles that path, including its limits.</p>
+        <a class="primary-link" href="https://github.com/d4-dhiraj/SpendWise-AI">Inspect the project code <span aria-hidden="true">→</span></a>
+      </header>
+
+      <figure class="project-image">
+        <img src="/assets/images/projects/spendwise.png" alt="SpendWise AI dashboard with a balance and transaction summary" width="1917" height="971">
+        <figcaption>The project dashboard. The code paths discussed below are in the linked repository.</figcaption>
+      </figure>
+
+      <div class="article-body">
+        <section aria-labelledby="inputs">
+          <h2 id="inputs">Two inputs, one record shape</h2>
+          <p>A signed-in person can paste a bank SMS alert or choose a receipt image. The app does not read phone messages automatically. Its text handler calls <code>classifySmsWithGemini</code>. Its image handler converts the file to base64 and calls <code>classifyReceiptWithGemini</code>.</p>
+          <p>Both functions return an amount, merchant, category, and credit or debit type. The Gemini service asks for JSON and checks the result. It accepts five categories: Food, Travel, Fun, Academic, and Other. Unknown categories become Other. Missing or invalid amounts become zero. Any type other than <code>credit</code> becomes <code>debit</code>.</p>
+          <p class="source-links">See the <a href="https://github.com/d4-dhiraj/SpendWise-AI/blob/8a107ef11f8f65f8045cf85064f6a32b0c40defd/App.tsx">input handlers</a>, <a href="https://github.com/d4-dhiraj/SpendWise-AI/blob/8a107ef11f8f65f8045cf85064f6a32b0c40defd/services/geminiService.ts">Gemini service</a>, and <a href="https://github.com/d4-dhiraj/SpendWise-AI/blob/8a107ef11f8f65f8045cf85064f6a32b0c40defd/types.ts">transaction types</a>.</p>
+        </section>
+
+        <section aria-labelledby="flow">
+          <h2 id="flow">From result to dashboard</h2>
+          <p>The app adds an ID and timestamp, then places the record at the top of its transaction list. A credit raises the displayed balance; a debit lowers it. People can filter saved records by merchant, category, or source text.</p>
+          <p>Transactions and balance stay in browser local storage under keys that include the signed-in user's ID. That stores data for this browser. The code does not show a server database that would carry transactions to another browser.</p>
+          <p class="source-links">See the <a href="https://github.com/d4-dhiraj/SpendWise-AI/blob/8a107ef11f8f65f8045cf85064f6a32b0c40defd/App.tsx">save and balance flow</a> and <a href="https://github.com/d4-dhiraj/SpendWise-AI/blob/8a107ef11f8f65f8045cf85064f6a32b0c40defd/components/TransactionsView.tsx">transaction search</a>.</p>
+        </section>
+
+        <section aria-labelledby="limits">
+          <h2 id="limits">Where a review step would help</h2>
+          <p>The fallback values keep every result in a predictable shape. They do not prove the amount or type is right. A zero amount can still enter the list, and an unclear type becomes a debit. A review step before saving would let a person correct either field before an AI guess changes the balance.</p>
+          <p>The useful pattern is to turn unstructured input into one typed record, then show it where a person can check it. This article describes the repository's code, not a test of the live app.</p>
+          <p class="source-links">See the <a href="https://github.com/d4-dhiraj/SpendWise-AI/blob/8a107ef11f8f65f8045cf85064f6a32b0c40defd/services/geminiService.ts">classification fallbacks</a> and <a href="https://github.com/d4-dhiraj/SpendWise-AI/blob/8a107ef11f8f65f8045cf85064f6a32b0c40defd/App.tsx">storage code</a>.</p>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer><span>© Dhiraj Maurya</span><span class="policy-footer-links"><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></span><span class="tin-credit"><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 32 32"><rect width="32" height="32" fill="#66DC9D"/></svg><a href="https://tin.computer">Growth by Tin</a></span></footer>
+</body>
+</html>
