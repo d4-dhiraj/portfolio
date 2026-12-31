@@ -63,6 +63,11 @@
   {
     "name": "InnovateHub",
     "desc": "AI-driven multi-stakeholder problem-solving platform connecting citizens, higher education institutions, industry partners and government bodies to identify, prioritize and solve hyper-local challenges across Jharkhand. Built as a Smart India Hackathon 2026 submission.",
+    "details": {
+      "problem": "Help local issues reach people who can act on them.",
+      "approach": "Let citizens report mapped issues, then classify them for review across partner dashboards.",
+      "stack": "Next.js, React, Supabase, and a Python FastAPI classification service."
+    },
     "image": "innovatehub",
     "category": "genai",
     "links": {
