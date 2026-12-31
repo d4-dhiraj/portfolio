@@ -30,65 +30,9 @@ document.addEventListener('visibilitychange',
     });
 
 
-// fetch projects start
-function getProjects() {
-    return fetch("projects.json")
-        .then(response => response.json())
-        .then(data => {
-            return data
-        });
-}
-
-
-function showProjects(projects) {
-    let projectsContainer = document.querySelector(".work .box-container");
-    let projectsHTML = "";
-    projects.forEach(project => {
-        projectsHTML += `
-        <div class="grid-item ${project.category}">
-                <div class="box tilt">
-            <img draggable="false" src="/assets/images/projects/${project.image}.png" alt="${project.name} preview" />
-      <div class="content">
-        <div class="tag">
-        <h3>${project.name}</h3>
-        </div>
-        <div class="desc">
-          <p>${project.desc}</p>
-          ${project.details ? `<dl class="project-details">
-            <div><dt>Problem</dt><dd>${project.details.problem}</dd></div>
-            <div><dt>Approach</dt><dd>${project.details.approach}</dd></div>
-            <div><dt>Stack</dt><dd>${project.details.stack}</dd></div>
-          </dl>` : ''}
-          <div class="btns">
-            <a href="${project.links.view}" class="btn" target="_blank" rel="noopener noreferrer"><i class="fas fa-eye"></i> Live Demo</a>
-            <a href="${project.links.code}" class="btn" target="_blank" rel="noopener noreferrer"><i class="fas fa-code"></i> GitHub</a>
-          </div>
-          ${project.article ? `<a href="${project.article}" class="article-link" aria-label="Read article about ${project.name}">Read article</a>` : ''}
-        </div>
-      </div>
-    </div>
-    </div>`
-    });
-    projectsContainer.innerHTML = projectsHTML;
-
-    // vanilla tilt.js
-    // VanillaTilt.init(document.querySelectorAll(".tilt"), {
-    //     max: 20,
-    // });
-    // // vanilla tilt.js  
-
-    // /* ===== SCROLL REVEAL ANIMATION ===== */
-    // const srtop = ScrollReveal({
-    //     origin: 'bottom',
-    //     distance: '80px',
-    //     duration: 1000,
-    //     reset: true
-    // });
-
-    // /* SCROLL PROJECTS */
-    // srtop.reveal('.work .box', { interval: 200 });
-
-    // Filter projects without changing the responsive grid layout.
+// Cards are in index.html so visitors and crawlers can read them without JavaScript.
+// Run render_cards.py after editing projects.json to refresh the static markup.
+$(function () {
     $('.button-group').on('click', 'button', function () {
         $('.button-group').find('.is-checked').removeClass('is-checked');
         $(this).addClass('is-checked');
@@ -99,12 +43,7 @@ function showProjects(projects) {
             $(this).toggle(matches);
         });
     });
-}
-
-getProjects().then(data => {
-    showProjects(data);
-})
-// fetch projects end
+});
 
 // disable developer mode
 document.onkeydown = function (e) {
