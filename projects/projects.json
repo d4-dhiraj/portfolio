@@ -33,6 +33,11 @@
   {
     "name": "Scam Sarthi",
     "desc": "AI-focused project designed to help users identify, understand and stay protected from online scams and fraudulent activities.",
+    "details": {
+      "problem": "Help people assess suspicious messages, screenshots, and URLs before acting.",
+      "approach": "Extract image text, inspect URLs, and combine AI analysis with rule checks.",
+      "stack": "React, Express, MongoDB, Tesseract.js, and Featherless AI."
+    },
     "image": "scamsarthi",
     "category": "genai",
     "links": {
