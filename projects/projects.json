@@ -48,6 +48,11 @@
   {
     "name": "RTI Copilot",
     "desc": "AI-powered assistant designed to help users understand the Right to Information process and assist with creating and navigating RTI-related queries.",
+    "details": {
+      "problem": "Turn a plain-language concern into a focused Right to Information request.",
+      "approach": "Match a public authority, draft record-based questions and an application, then offer PDF export.",
+      "stack": "React, Express, optional Google Gemini, and optional MongoDB."
+    },
     "image": "rticopilot",
     "category": "genai",
     "links": {
