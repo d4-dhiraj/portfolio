@@ -34,8 +34,9 @@
 
     var campaignSource = new URLSearchParams(window.location.search).get('utm_source');
     var allowedSources = ['google', 'bing', 'duckduckgo', 'linkedin', 'github', 'chatgpt', 'claude', 'perplexity'];
+    var organicReferrer = /(^|\.)(google\.[a-z.]+|bing\.com|duckduckgo\.com|search\.yahoo\.com|brave\.com|ecosia\.org)$/.test(referrerHost);
     var source = allowedSources.includes((campaignSource || '').toLowerCase())
-        ? campaignSource.toLowerCase() : 'direct_or_other';
+        ? campaignSource.toLowerCase() : (organicReferrer ? 'organic_search' : 'direct_or_other');
 
     window.portfolioAnalytics = { capture: capture };
     capture('portfolio_page_viewed', {
