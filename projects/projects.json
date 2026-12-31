@@ -18,6 +18,11 @@
   {
     "name": "GenAI Mini Project",
     "desc": "Generative AI based mini project exploring practical applications of AI-powered content generation and intelligent user interactions.",
+    "details": {
+      "problem": "Prepare for interviews against a specific job description.",
+      "approach": "Use a resume or self-description to generate a match score, practice questions, and a preparation plan.",
+      "stack": "React, Express, MongoDB, and Google Gemini."
+    },
     "image": "genaiminiproject",
     "category": "genai",
     "links": {
