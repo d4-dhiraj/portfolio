@@ -44,7 +44,8 @@
     });
 
     document.addEventListener('click', function (event) {
-        if (event.target.closest('.resumebtn a')) {
+        // Include the hero, About, web resume, and footer resume links.
+        if (event.target.closest('a[href*="drive.google.com/file/"], a[href="/resume/"]')) {
             capture('resume_clicked');
         }
     });
