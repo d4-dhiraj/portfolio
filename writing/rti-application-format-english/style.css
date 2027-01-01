@@ -1,0 +1,9 @@
+@import url("../spendwise-ai-expense-classifier/style.css");
+
+.article-header h1{max-width:18ch}
+.sample{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px 32px;margin:28px 0;box-shadow:0 8px 22px #18213d0b}
+.sample p,.sample li{color:var(--ink);font-size:15px;line-height:1.65}
+.sample p:last-child{margin-bottom:0}
+.sample ol{padding-left:22px;margin:0 0 18px}
+.sample li+li{margin-top:8px}
+@media(max-width:700px){.sample{padding:20px}}
